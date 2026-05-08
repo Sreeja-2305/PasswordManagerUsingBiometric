@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Password Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Secure Password Manager</h1>
+        <p class="subtitle">Keep your credentials protected with secure registration, strong passwords, and biometric login.</p>
+
+        <div class="instructions">
+            <h3>Instructions</h3>
+            <ul>
+                <li>Click <strong>Let's Start</strong> to open the registration page.</li>
+                <li>Enter username, email, phone number, gender, and address.</li>
+                <li>Set a strong password and confirm it.</li>
+                <li>Upload your fingerprint image/photo.</li>
+                <li>After registration, log in and access your dashboard.</li>
+                <li>If you forget your password, use the forgot password option.</li>
+            </ul>
+        </div>
+
+        <a href="{{ url_for('register') }}" class="btn">Let's Start</a>
+        <a href="{{ url_for('login') }}" class="btn secondary-btn">Login</a>
+    </div>
+</body>
+</html>

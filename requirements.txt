@@ -1,0 +1,6 @@
+flask
+flask-sqlalchemy
+cryptography
+face_recognition
+opencv-python
+pillow

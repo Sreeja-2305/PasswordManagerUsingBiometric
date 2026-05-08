@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <p class="msg">{{ msg }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Enter username" required>
+
+            <div class="password-box">
+                <input type="password" id="login_password" name="password" placeholder="Enter password" required>
+                <button type="button" class="toggle-btn" onclick="togglePassword('login_password', this)">Show</button>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p><a href="{{ url_for('forgot_password') }}">Forgot Password?</a></p>
+        <p>No account? <a href="{{ url_for('register') }}">Register here</a></p>
+    </div>
+
+    <script>
+        function togglePassword(fieldId, btn) {
+            const field = document.getElementById(fieldId);
+            if (field.type === "password") {
+                field.type = "text";
+                btn.textContent = "Hide";
+            } else {
+                field.type = "password";
+                btn.textContent = "Show";
+            }
+        }
+    </script>
+</body>
+</html>
